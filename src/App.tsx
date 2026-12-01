@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calculator, UtensilsCrossed } from 'lucide-react';
+import { Calculator, LayoutGrid } from 'lucide-react';
 import { useHospitalityStorage } from './hooks/useHospitalityStorage';
 import { SnapshotManagerBar } from './components/SnapshotManagerBar';
 import { AuditLedgerTab } from './components/AuditLedgerTab';
@@ -49,7 +49,6 @@ export default function App() {
     importBackupJSON,
   } = useHospitalityStorage(DEFAULT_DATA);
 
-  // Sync blended menu totals directly into the 30:30:30:10 audit
   const syncMenuToAudit = () => {
     const menuRevenue = state.menuItems.reduce((sum, i) => sum + i.sellingPrice * i.unitsSold, 0);
     const menuCogs = state.menuItems.reduce((sum, i) => sum + i.unitCost * i.unitsSold, 0);
@@ -69,40 +68,51 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-800 pb-12">
-      <div className="max-w-5xl mx-auto p-4 sm:p-6">
-        {/* Brand Header */}
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-stone-200 pb-4">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-stone-900">PlateSplit</h1>
-            <p className="text-sm text-stone-500">30:30:30:10 Hospitality Ledger &amp; Blended Menu Matrix</p>
+    <div className="min-h-screen bg-[#F5F2EB] text-[#1A241E] pb-16">
+      <div className="max-w-[1180px] mx-auto px-4 sm:px-8 pt-6">
+        {/* Top Brand Bar */}
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div className="flex items-center gap-3">
+            {/* 30:30:30:10 Ring Mark */}
+            <svg className="w-9 h-9 shrink-0" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="13" fill="none" stroke="#173B27" strokeWidth="4.5" strokeDasharray="24.5 82" strokeDashoffset="0" />
+              <circle cx="18" cy="18" r="13" fill="none" stroke="#D98A2B" strokeWidth="4.5" strokeDasharray="24.5 82" strokeDashoffset="-25" />
+              <circle cx="18" cy="18" r="13" fill="none" stroke="#6A9B7E" strokeWidth="4.5" strokeDasharray="24.5 82" strokeDashoffset="-50" />
+              <circle cx="18" cy="18" r="13" fill="none" stroke="#C7D7CC" strokeWidth="4.5" strokeDasharray="7.5 82" strokeDashoffset="-75" />
+            </svg>
+            <div>
+              <h1 className="font-serif text-[22px] font-bold leading-none text-[#1A241E] tracking-tight">
+                PlateSplit
+              </h1>
+              <p className="text-[11px] text-[#6B726D] mt-1">
+                30:30:30:10 Hospitality Ledger &amp; Blended Menu Matrix
+              </p>
+            </div>
           </div>
 
-          {/* 2-Tab Switcher */}
-          <nav className="flex bg-stone-200/80 p-1 rounded-xl self-start sm:self-auto">
+          {/* 2-Tab Pill Switcher */}
+          <nav className="flex bg-[#EAE4D7] p-1 rounded-xl border border-[#DFD8C8] self-start sm:self-auto">
             <button
               type="button"
               onClick={() => setActiveTab('audit')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
-                activeTab === 'audit'
-                  ? 'bg-white text-stone-900 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${activeTab === 'audit'
+                  ? 'bg-[#FCFBF7] text-[#1A241E] shadow-xs'
+                  : 'text-[#5C6660] hover:text-[#1A241E]'
+                }`}
             >
-              <Calculator className="w-4 h-4" />
-              30:30:30:10 Audit
+              <Calculator className="w-3.5 h-3.5 text-[#173B27]" />
+              <span>30:30:30:10 Audit</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('matrix')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
-                activeTab === 'matrix'
-                  ? 'bg-white text-stone-900 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${activeTab === 'matrix'
+                  ? 'bg-[#FCFBF7] text-[#1A241E] shadow-xs'
+                  : 'text-[#5C6660] hover:text-[#1A241E]'
+                }`}
             >
-              <UtensilsCrossed className="w-4 h-4" />
-              Menu Matrix
+              <LayoutGrid className="w-3.5 h-3.5 text-[#5C6660]" />
+              <span>Menu Matrix</span>
             </button>
           </nav>
         </header>
@@ -118,7 +128,7 @@ export default function App() {
           onImportJSON={importBackupJSON}
         />
 
-        {/* Render Active Tab Content */}
+        {/* Active View */}
         {activeTab === 'audit' ? (
           <AuditLedgerTab state={state} setState={setState} />
         ) : (
