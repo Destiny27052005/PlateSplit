@@ -1,1 +1,15 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+    body {
+        background-color: #F5F2EB;
+        color: #1A241E;
+        font-family: var(--font-sans);
+        font-variant-numeric: tabular-nums;
+    }
+}
