@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { HospitalitySnapshot } from './useHospitalityStorage';
+import type { HospitalitySnapshot } from '../hooks/useHospitalityStorage'
 
 interface Props {
   snapshots: HospitalitySnapshot[];
